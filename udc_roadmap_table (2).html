@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDC Roadmap</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; background: #f8f8f6; color: #1a1a18; }
+.page { padding: 20px; max-width: 1600px; margin: 0 auto; }
+h1 { font-size: 19px; font-weight: 600; margin-bottom: 2px; }
+.subtitle { font-size: 12px; color: #73726c; margin-bottom: 14px; }
+
+.banner { background: #E6F1FB; border: 0.5px solid #85B7EB; border-radius: 8px; padding: 9px 14px; margin-bottom: 10px; font-size: 11px; color: #0C447C; line-height: 1.7; }
+.banner strong { font-weight: 600; }
+
+.priority-bar { background: #EEEDFE; border: 0.5px solid #AFA9EC; border-radius: 8px; padding: 8px 14px; margin-bottom: 14px; font-size: 11px; color: #3C3489; line-height: 1.7; }
+.priority-bar strong { font-weight: 600; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 9px 14px; background: #fff; border: 0.5px solid #d3d1c7; border-radius: 8px; align-items: center; }
+.lt { font-size: 11px; font-weight: 600; color: #3d3d3a; margin-right: 2px; }
+.li { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #3d3d3a; }
+.ld { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.h1pill { display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;background:#534AB7;color:#fff;border-radius:4px;font-size:9px;font-weight:700; }
+.noh1pill { display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;background:#f1efe8;color:#888780;border-radius:4px;font-size:9px;font-weight:600;border:0.5px dashed #B4B2A9; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 7px; margin-bottom: 14px; }
+.sc { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 9px 10px; }
+.sc .lbl { font-size: 10px; color: #73726c; margin-bottom: 2px; line-height: 1.3; }
+.sc .val { font-size: 19px; font-weight: 600; }
+.sc .sub { font-size: 10px; color: #73726c; margin-top: 1px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; align-items: center; }
+.fl { font-size: 11px; color: #73726c; margin-right: 2px; }
+.fb { font-size: 11px; padding: 4px 10px; border-radius: 5px; border: 0.5px solid #d3d1c7; background: #fff; color: #3d3d3a; cursor: pointer; transition: all .12s; }
+.fb:hover { background: #f1efe8; }
+.fb.active { background: #1a1a18; color: #fff; border-color: #1a1a18; }
+.fb.olivia { border-color: #D4537E; color: #D4537E; }
+.fb.olivia.active { background: #D4537E; color: #fff; }
+
+.table-wrap { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 10px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+col.ch1  { width: 52px; }
+col.ctk  { width: 100px; }
+col.cep  { width: 115px; }
+col.cml  { width: 105px; }
+col.cpr  { width: 68px; }
+col.cti  { width: auto; }
+col.cgo  { width: 195px; }
+col.cst  { width: 80px; }
+col.cty  { width: 68px; }
+
+thead th { background: #f1efe8; font-size: 10px; font-weight: 600; color: #73726c; text-transform: uppercase; letter-spacing: .04em; padding: 8px 9px; text-align: left; border-bottom: 0.5px solid #d3d1c7; white-space: nowrap; }
+tbody tr { border-bottom: 0.5px solid #f1efe8; transition: background .1s; }
+tbody tr:hover { background: #fafaf8; }
+tbody td { padding: 7px 9px; vertical-align: top; font-size: 11px; color: #3d3d3a; line-height: 1.4; }
+
+tr.row-green  { border-left: 3px solid #639922; }
+tr.row-orange { border-left: 3px solid #EF9F27; }
+tr.row-red    { border-left: 3px solid #E24B4A; }
+tr.row-yellow { border-left: 3px solid #BA7517; }
+tr.row-gray   { border-left: 3px solid #B4B2A9; }
+
+tr.group-header td { background: #f4f3f0; font-size: 10px; font-weight: 600; color: #5F5E5A; padding: 7px 10px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 0.5px solid #d3d1c7; border-top: 0.5px solid #d3d1c7; }
+
+.badge { display:inline-block; font-size:10px; font-weight:500; padding:2px 6px; border-radius:4px; white-space:nowrap; }
+.bm1{background:#E6F1FB;color:#0C447C}
+.bm2{background:#EAF3DE;color:#27500A}
+.bm3{background:#FAEEDA;color:#633806}
+.bm4{background:#E1F5EE;color:#085041}
+.bm5{background:#EEEDFE;color:#3C3489}
+.bnone{background:#F1EFE8;color:#5F5E5A}
+.bzoom{background:#FCEBEB;color:#791F1F}
+.boos{background:#D3D1C7;color:#444441}
+.be1{background:#EEEDFE;color:#3C3489}
+.be2{background:#E1F5EE;color:#085041}
+.be3{background:#E6F1FB;color:#0C447C}
+.be4{background:#FAEEDA;color:#633806}
+.be5{background:#FAECE7;color:#712B13}
+.be6{background:#F1EFE8;color:#444441}
+.bnew{background:#f1efe8;color:#5F5E5A}
+.bip{background:#E6F1FB;color:#0C447C}
+.btodo{background:#EAF3DE;color:#27500A}
+.bblocked{background:#FCEBEB;color:#A32D2D}
+.bdone{background:#EAF3DE;color:#3B6D11}
+.bcreate{background:#FAEEDA;color:#854F0B}
+.bstory{background:#EEEDFE;color:#534AB7}
+.btask{background:#F1EFE8;color:#5F5E5A}
+.bbug{background:#FCEBEB;color:#A32D2D}
+.bspike{background:#FAEEDA;color:#854F0B}
+.bhigh{background:#FCEBEB;color:#A32D2D}
+.bmed{background:#FAEEDA;color:#854F0B}
+.blow{background:#F1EFE8;color:#5F5E5A}
+.bhighest{background:#F7C1C1;color:#501313}
+.bolivia{background:#FBEAF0;color:#72243E}
+
+.tid { font-family:'SF Mono','Fira Code',monospace; font-size:10px; color:#185FA5; }
+.gtext { font-size:11px; color:#5F5E5A; line-height:1.4; font-style:italic; }
+.gap { font-size:10px; color:#A32D2D; background:#FCEBEB; border-radius:3px; padding:1px 5px; margin-top:3px; display:inline-block; }
+.warn { font-size:10px; color:#854F0B; background:#FAEEDA; border-radius:3px; padding:1px 5px; margin-top:3px; display:inline-block; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>UDC Full Backlog Roadmap — Jan–Jun 2026</h1>
+<p class="subtitle">creai · Updated Mar 17, 2026 · Source: Jira export with H1 labels + PM meeting context · 90 tickets total</p>
+
+<div class="banner">
+  <strong>From PM meeting (Gabriela, Mar 17):</strong> &nbsp;
+  Roadmap is <strong>parallel, not linear by month</strong>. &nbsp;
+  All committed Jan–Jun tickets carry label <strong>H1</strong> — these feed cycle time + burndown. &nbsp;
+  Every H1 ticket needs: epic assigned · description · acceptance criteria → then moves New → To Do (Definition of Ready). &nbsp;
+  <strong>Zoom = fully blocked</strong> (Prism/Venture business decision pending — no dev work). &nbsp;
+  Epics where all children are Done/Cancelled must be <strong>closed in Jira</strong>.
+</div>
+
+<div class="priority-bar">
+  <strong>Priority order (Olivia + PM):</strong> &nbsp;
+  <span style="color:#D4537E;font-weight:600;">1st — Data Quality + CS Reports (Olivia-sponsored)</span> &nbsp;|&nbsp;
+  2nd — CBA Commercialization / Multi-HRO (client-facing) &nbsp;|&nbsp;
+  3rd — ClientSpace + 6Sense expansion (generic data model) &nbsp;|&nbsp;
+  4th — Platform Performance &amp; Monitoring &nbsp;|&nbsp;
+  5th — Pipeline Improvements &amp; Best Practices &nbsp;|&nbsp;
+  <span style="color:#E24B4A;font-weight:600;">Blocked — Zoom (awaiting business decision)</span>
+</div>
+
+<div class="legend">
+  <span class="lt">Row color:</span>
+  <span class="li"><span class="ld" style="background:#639922"></span>H1 aligned with milestone</span>
+  <span class="li"><span class="ld" style="background:#EF9F27"></span>Should be added to milestone</span>
+  <span class="li"><span class="ld" style="background:#E24B4A"></span>Zoom — blocked</span>
+  <span class="li"><span class="ld" style="background:#BA7517"></span>Orphaned / no milestone</span>
+  <span class="li"><span class="ld" style="background:#B4B2A9"></span>Out of scope / close</span>
+  <span class="li"><span class="h1pill">H1</span>&nbsp;Committed Jan–Jun</span>
+  <span class="li"><span class="noh1pill">—</span>&nbsp;Not committed</span>
+</div>
+
+<div class="summary-grid">
+  <div class="sc"><div class="lbl">H1 committed</div><div class="val" style="color:#534AB7">57</div><div class="sub">tickets</div></div>
+  <div class="sc"><div class="lbl">Not committed</div><div class="val" style="color:#888780">33</div><div class="sub">no H1 label</div></div>
+  <div class="sc"><div class="lbl">Olivia priority</div><div class="val" style="color:#D4537E">DQ+CS</div><div class="sub">top focus</div></div>
+  <div class="sc"><div class="lbl">In Progress</div><div class="val" style="color:#185FA5">5</div><div class="sub">active now</div></div>
+  <div class="sc"><div class="lbl">Blocked</div><div class="val" style="color:#A32D2D">8</div><div class="sub">need action</div></div>
+  <div class="sc"><div class="lbl">Zoom blocked</div><div class="val" style="color:#E24B4A">8</div><div class="sub">biz decision</div></div>
+  <div class="sc"><div class="lbl">Missing tickets</div><div class="val" style="color:#A32D2D">4</div><div class="sub">DR, Audit Trail</div></div>
+  <div class="sc"><div class="lbl">DoR gaps</div><div class="val" style="color:#854F0B">Many</div><div class="sub">need AC+desc</div></div>
+</div>
+
+<div class="filters">
+  <span class="fl">Filter:</span>
+  <button class="fb active" onclick="f('all',this)">All (90)</button>
+  <button class="fb" onclick="f('h1',this)">H1 committed (57)</button>
+  <button class="fb" onclick="f('noh1',this)">Not committed (33)</button>
+  <button class="fb olivia" onclick="f('olivia',this)">Olivia priority</button>
+  <button class="fb" onclick="f('green',this)">Aligned</button>
+  <button class="fb" onclick="f('orange',this)">Add to milestone</button>
+  <button class="fb" onclick="f('red',this)">Zoom / Blocked</button>
+  <button class="fb" onclick="f('yellow',this)">Orphaned</button>
+  <button class="fb" onclick="f('gray',this)">Out of scope</button>
+  <button class="fb" onclick="f('m1',this)">M1</button>
+  <button class="fb" onclick="f('m2',this)">M2</button>
+  <button class="fb" onclick="f('m3',this)">M3</button>
+  <button class="fb" onclick="f('m4',this)">M4</button>
+  <button class="fb" onclick="f('m5',this)">M5</button>
+  <button class="fb" onclick="f('blocked',this)">Blocked</button>
+  <button class="fb" onclick="f('inprogress',this)">In Progress</button>
+</div>
+
+<div class="table-wrap">
+<table id="rt">
+  <colgroup><col class="ch1"><col class="ctk"><col class="cep"><col class="cml"><col class="cpr"><col class="cti"><col class="cgo"><col class="cst"><col class="cty"></colgroup>
+  <thead><tr><th>H1</th><th>Ticket</th><th>New Epic</th><th>Milestone</th><th>Priority</th><th>Summary</th><th>Goal / Business value</th><th>Status</th><th>Type</th></tr></thead>
+  <tbody id="tb">
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- OLIVIA PRIORITY — DATA QUALITY + CS REPORTS -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="olivia-dq">
+    <td colspan="9" style="color:#72243E;background:#FBEAF0;">Olivia Priority 1 — Data Quality Framework + Client Success Reports &nbsp;·&nbsp; VUDC-1029 + VUDC-1036 epics &nbsp;·&nbsp; Highest focus Jan–Jun</td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="inprogress">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1118</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td>Spike: Reverse engineer CS reports · join strategy for full dataset parity</td>
+    <td class="gtext">Understand exactly what Client Success reports contain so UDC can replicate them — this is the foundation for Olivia's CS dashboard</td>
+    <td><span class="badge bip">In Progress</span></td>
+    <td><span class="badge bspike">Spike</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="inprogress">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1066</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td>Implement changes for transformer silver — DQ framework</td>
+    <td class="gtext">Embed DQ checks in silver transformation — bad data caught before reaching gold layer</td>
+    <td><span class="badge bip">In Progress</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="todo">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1015</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Prepare Data Quality action plan</td>
+    <td class="gtext">Define the DQ strategy, owners, and execution plan — the governance doc that drives all DQ work</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1030</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bhighest">Highest</span></td>
+    <td>Create the Schema / Structure validation</td>
+    <td class="gtext">Validate incoming data structure against contracts — reject or quarantine non-conforming data automatically</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1031</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Implement Great Expectations (GX) library in pipelines</td>
+    <td class="gtext">Use industry-standard GX to define and run data expectations at each pipeline stage</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1032</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Incorporate Consumption contract validation in pipelines</td>
+    <td class="gtext">Validate that downstream consumers receive data matching the agreed contract — API-first best practice</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1033</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Re-visit Descriptive Analytic implementation with DQ framework</td>
+    <td class="gtext">Align existing analytics with the new DQ framework so metrics are consistent and trustworthy</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1034</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Create a Dashboard with the DQ metrics</td>
+    <td class="gtext">Give Olivia and stakeholders a live view of data quality scores across all pipelines</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1035</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Create communications for Data Quality</td>
+    <td class="gtext">Define how DQ issues are communicated and escalated — closes the loop between pipeline alerts and business action</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1067</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Implement unit tests for silver layer — DQ framework</td>
+    <td class="gtext">Automated test coverage for silver DQ logic so regressions are caught before deployment</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- CS Reports — Olivia -->
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1037</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td>Assess Data Requirements for All Tasks Client Success v1</td>
+    <td class="gtext">Map what data fields CS reports need so UDC gold layer can be built to match exactly</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1038</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Create Semantic Model for Client Success Data</td>
+    <td class="gtext">Define the semantic layer unifying CS data for consistent reporting across all CBA dashboards</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1039</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Document PowerQuery Transformations in PowerBI</td>
+    <td class="gtext">Capture current transformation logic before migration to prevent data loss</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1040</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Analyze RPA Extraction Table Data Sources</td>
+    <td class="gtext">Understand what RPA extracts today so those data sources can be ingested natively into UDC</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1041</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Prioritize PowerBI Reports for Replication</td>
+    <td class="gtext">Define which reports deliver the most value for Olivia's CBA dashboard first</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1042</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Plan Data Source Integration and Merging with UDC</td>
+    <td class="gtext">Integration strategy so all CBA data sources are consolidated in UDC gold layer</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1043</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Replicate Client Success Reports Using UDC Data</td>
+    <td class="gtext">Replace dependency on legacy CS reports — UDC becomes single source of truth for Olivia's dashboards</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1044</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Define Environment and Prism Access for Dashboards</td>
+    <td class="gtext">Set up correct access so dashboards can be embedded and accessed by Olivia and CBA users</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1045</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Evaluate Dashboard Embedding Workaround in Prism</td>
+    <td class="gtext">Enable CBA clients to view dashboards inside Prism without a separate tool</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1069</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td>Assess Data Requirements for PowerBI — At Risk Client Cases PM</td>
+    <td class="gtext">Define exact fields needed for the At-Risk client cases report so UDC gold layer serves this use case</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1072</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Assess Data Requirements for All Clients Operational PM2 v2</td>
+    <td class="gtext">Capture requirements for the operational client list dashboard so it can be served from UDC</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1073</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Assess Data Requirements for Regions (Static file xlsx)</td>
+    <td class="gtext">Migrate static region reference data from Excel into UDC as a managed config table</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1074</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Assess Data Requirements for Open Cases</td>
+    <td class="gtext">Define what the Open Cases report needs so UDC can serve it instead of a manual CS extract</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1075</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Assess Data Requirements for PowerBI — At Risk Client Cases PM</td>
+    <td class="gtext">Confirm field parity between current PowerBI At-Risk report and what UDC provides</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1076</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Assess Data Requirements for VW_FULL_CLIENT_LIST</td>
+    <td class="gtext">Define what a complete, generic client list needs to serve use cases beyond CBA (ASO, EOR)</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1077</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Generate the transformations for PowerBI DataSources</td>
+    <td class="gtext">Build transformation layer in UDC that feeds PowerBI directly, removing manual PowerQuery steps</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1078</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Placeholder</td>
+    <td class="gtext">H1-tagged but empty placeholder — needs to be defined with Jaime in technical refinement session<div class="gap">Needs title + description + AC before DoR is met</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1079</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Assess Data Requirements for PowerBI — At Risk Client Cases PM - Weekly</td>
+    <td class="gtext">Define weekly cadence requirements for At-Risk report so UDC can schedule and deliver it automatically</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1070</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Assess Data Requirements for Termination Code Normalization (Static file xlsx)</td>
+    <td class="gtext">Replace manual Excel termination code table with a managed UDC config table</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m1" data-h1="yes" data-olivia="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1071</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm1">M1</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Assess Data Requirements for Payroll Engine API IDs (Static file xlsx)</td>
+    <td class="gtext">Migrate payroll engine API ID mapping from Excel into UDC for automated pipeline use</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- M2 — MULTI-HRO / CBA COMMERCIALIZATION -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="m2">
+    <td colspan="9">M2 — Multi-HRO Enablement for CBA Commercialization &nbsp;·&nbsp; VUDC-809 epic &nbsp;·&nbsp; Priority 2: client-facing commitment</td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m2" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-829</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm2">M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Develop Gold Layer with Curated Tables for CBA</td>
+    <td class="gtext">Production-ready gold layer that CBA clients consume — foundation for commercialization demos</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m2" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-828</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm2">M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Design Multi-Tenant Data Model for HROs</td>
+    <td class="gtext">Architecture that supports multiple HROs in isolation while sharing pipeline infrastructure</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m2" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-831</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm2">M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Develop Standardized Onboarding Template for New HROs</td>
+    <td class="gtext">Enable new HROs to be onboarded via config alone — no custom dev per client</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m2" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-830</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm2">M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Establish Schema Contracts and Data Validation Rules</td>
+    <td class="gtext">Formalize what each data source must deliver — the contract governing API-first HRO integrations</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m2" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-833</span></td>
+    <td><span class="badge be6">E6 · Governance</span></td>
+    <td><span class="badge bm2">M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Test and Verify Cross-Tenant Access Prevention</td>
+    <td class="gtext">Guarantee HRO A cannot access HRO B data — critical trust requirement for commercialization</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m2" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-835</span></td>
+    <td><span class="badge be4">E4 · CBA</span></td>
+    <td><span class="badge bm2">M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Implement Notification Mechanism for Contract Failures</td>
+    <td class="gtext">Alert the right people when a data contract fails — prevent silent data issues from reaching clients</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- M3 — CLIENTSPACE + 6SENSE EXPANSION -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="m3">
+    <td colspan="9">M3 — Expand ClientSpace Coverage + Sixth Sense Data Product &nbsp;·&nbsp; VUDC-810 epic &nbsp;·&nbsp; Priority 3: generic client data model</td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-838</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Map ClientSpace Objects to UDC Master Entities</td>
+    <td class="gtext">Canonical mapping between CS source objects and UDC master schema — any consumer uses the same entities</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-840</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Ingest Additional High-Value ClientSpace Entities</td>
+    <td class="gtext">Expand bronze/silver coverage so CEAO and VA entities are available for gold layer consumption</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-841</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Develop Silver Tables with Consistent Schema and Deduplication</td>
+    <td class="gtext">Clean, deduplicated silver layer that any downstream gold consumer can trust regardless of source</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-836</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Normalize Sixth Sense Data Inputs</td>
+    <td class="gtext">Bring 6Sense intent data into standard UDC schema to enrich the client data model for CBA and beyond</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-837</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Implement Data Quality Checks and Scorecards</td>
+    <td class="gtext">Apply DQ scoring to new ClientSpace entities so quality is measurable from day one of ingestion</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-839</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Create Gold Tables for AI Consumption</td>
+    <td class="gtext">Produce curated, AI-ready gold tables that power CBA predictive models and dashboards</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m3" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-842</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm3">M3</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Document Data Ingestion, Mapping, and Transformation Processes</td>
+    <td class="gtext">Create living documentation of how data flows through each layer — required for onboarding new team members</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- M4 — PLATFORM PERFORMANCE & MONITORING -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="m4">
+    <td colspan="9">M4 — Platform Performance &amp; Visibility &nbsp;·&nbsp; VUDC-808 epic &nbsp;·&nbsp; Priority 4: E2E monitoring Bronze → Silver → Gold</td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-823</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Implement Pipeline-Level Metrics</td>
+    <td class="gtext">Capture duration, row counts, error rates per stage so bottlenecks are visible and measurable</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-825</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Configure SLA Thresholds and Alert Ownership</td>
+    <td class="gtext">Define acceptable latency per stage and assign an alert owner so issues are resolved proactively</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-826</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Standardize and Index Pipeline Logs</td>
+    <td class="gtext">Make logs searchable and consistent across all pipelines — reduces debugging time significantly</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="todo">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-821</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Develop Dashboards for Data Latency and SLA Breaches</td>
+    <td class="gtext">Give stakeholders a live view of pipeline health and data freshness without needing technical access</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-822</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Optimize Query and Storage Performance</td>
+    <td class="gtext">Reduce compute costs and query latency so platform meets SLA targets</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-827</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Update UDC Documentation for Observability and Performance</td>
+    <td class="gtext">Document what is monitored, how alerts fire, and remediation steps — operational runbook for the team</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="todo">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-657</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Prepare a backup schema for all environments</td>
+    <td class="gtext">Disaster recovery foundation — backup schema for DEV, STG, PROD environments</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m4" data-h1="yes" data-status="todo">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1014</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Analyze MSFabric compute usage and create action plan</td>
+    <td class="gtext">Understand compute spend per pipeline/workspace to inform cost optimization decisions</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="m4" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-820</span></td>
+    <td><span class="badge be6">E6 · Governance</span></td>
+    <td><span class="badge bm4">M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Establish Cost Visibility and Budget Controls</td>
+    <td class="gtext">Track costs per pipeline/workspace — note: milestone slide lists Cost Analysis as out of scope, validate with Olivia<div class="warn">Milestone slide says Out of Scope — confirm with Olivia</div></td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- M5 — PIPELINE IMPROVEMENTS & DWH BEST PRACTICES -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="m5">
+    <td colspan="9">M5 — Pipeline Improvements, Refactors &amp; DWH Best Practices &nbsp;·&nbsp; VUDC-812 epic &nbsp;·&nbsp; Priority 5: scalability + best practices</td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="inprogress">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-784</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Review schema evolution — Support dynamic addition of tables on sources</td>
+    <td class="gtext">Allow new source tables without pipeline redeployment — critical for the generic client model to stay extensible</td>
+    <td><span class="badge bip">In Progress</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="inprogress">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-1011</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Code freeze + Stg deployment</td>
+    <td class="gtext">Deploy current codebase to staging — gates all pending stories from reaching UAT</td>
+    <td><span class="badge bip">In Progress</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-843</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Develop Standardized Medallion Templates (Bronze/Silver/Gold)</td>
+    <td class="gtext">Ensure all new data sources follow the same structural pattern — makes the model truly generic and extensible</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-844</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Enhance Orchestration Reliability with Retries and Dead-Letter Strategies</td>
+    <td class="gtext">Auto-retry transient failures and route unrecoverable errors to dead-letter queues — reduces downtime</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-845</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Automate Metadata and Lineage Documentation</td>
+    <td class="gtext">Generate lineage graphs automatically so auditors and engineers know exactly where every data point came from</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-846</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Establish CI/CD Processes for Data Pipelines</td>
+    <td class="gtext">Automate testing and deployment so pipeline changes go through a validated, repeatable release process</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-847</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Implement Incremental Transform Strategy Using MERGE/CDC</td>
+    <td class="gtext">Reduce processing time and cost by only transforming changed data — best practice for production DWH at scale</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="blocked">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-788</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td>Refactor on send notification via Teams</td>
+    <td class="gtext">Enable Teams alerts for pipeline failures — currently blocked, feeds the monitoring milestone</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-green" data-color="green" data-m="m5" data-h1="yes" data-status="new">
+    <td><span class="h1pill">H1</span></td>
+    <td><span class="tid">VUDC-737</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Spike: Explore functionality of session tags in notebook pipelines</td>
+    <td class="gtext">Investigate session tagging to improve pipeline traceability and debugging across notebook executions</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bspike">Spike</span></td>
+  </tr>
+
+  <!-- Missing M5 tickets -->
+  <tr class="row-gray" data-color="gray" data-m="m5" data-h1="missing" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid" style="color:#A32D2D">MISSING</span></td>
+    <td><span class="badge be6">E6 · Governance</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td style="color:#A32D2D">Disaster Recovery — NO TICKET EXISTS</td>
+    <td class="gtext">Define RTO/RPO targets, implement backup strategy, document recovery runbook for all environments<div class="gap">M5 explicitly requires DR — story must be created</div></td>
+    <td><span class="badge bcreate">To Create</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-gray" data-color="gray" data-m="m5" data-h1="missing" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid" style="color:#A32D2D">MISSING</span></td>
+    <td><span class="badge be6">E6 · Governance</span></td>
+    <td><span class="badge bm5">M5</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td style="color:#A32D2D">Audit Trail implementation — NO TICKET EXISTS</td>
+    <td class="gtext">Log all data access, transformation events, and pipeline runs with immutable audit records for compliance<div class="gap">M5 explicitly requires Audit Trail — story must be created</div></td>
+    <td><span class="badge bcreate">To Create</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- ZOOM — FULLY BLOCKED -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="zoom">
+    <td colspan="9" style="color:#5F5E5A;background:#F1EFE8;text-decoration:line-through;">Zoom Integration Refactor — VUDC-811 epic + all child tickets · CANCELLED · Agreed with team Mar 2026 · Removed from active scope</td>
+  </tr>
+
+  <tr class="row-gray" data-color="gray" data-m="zoom" data-h1="no" data-status="cancelled">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid" style="text-decoration:line-through;color:#888780">VUDC-811</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge boos">Cancelled</span></td>
+    <td><span class="badge blow">—</span></td>
+    <td style="text-decoration:line-through;color:#888780">Zoom Integration Refactor (January Structure Changes) — epic + VUDC-883, 813, 814, 815, 816, 817, 818, 819</td>
+    <td class="gtext" style="color:#888780">All 8 child tickets cancelled in agreement with team (Mar 2026). Zoom integration is out of scope for H1. No action needed.</td>
+    <td><span class="badge boos">Cancelled</span></td>
+    <td><span class="badge btask">Epic</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- NOT H1 — SHOULD BE ADDED TO A MILESTONE (ORANGE) -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="orange">
+    <td colspan="9" style="color:#854F0B;background:#FAEEDA;">Not H1 — Should be added to a milestone · Validate with Olivia · Currently missing the H1 label</td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1080</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">Propose → M3</span></td>
+    <td><span class="badge bhigh">High</span></td>
+    <td>Spike — Assess Pendo Survey Data Source for UDC Integration</td>
+    <td class="gtext">Evaluate Pendo as behavioral data source enriching the client model with in-app engagement signals — Olivia added this<div class="warn">No H1 label — add H1 + assign to epic VUDC-1081</div></td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bspike">Spike</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1120</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Fix config deployment — add param to reset watermarks on full load</td>
+    <td class="gtext">Prevent data gaps when full reload triggered during HRO onboarding or config changes<div class="warn">No H1 label — consider adding if confirmed needed for M2</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="inprogress">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1110</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Update pipeline_metadata_sync to insert data in tables</td>
+    <td class="gtext">Persist sync metadata to warehouse so pipeline state is traceable across HRO tenants — currently In Progress but no H1<div class="warn">In Progress with no H1 — needs label + epic assigned urgently</div></td>
+    <td><span class="badge bip">In Progress</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1121</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Update sync metadata process — update content, do not remove file</td>
+    <td class="gtext">Prevent data loss during metadata syncs — supports safe multi-HRO configuration updates<div class="warn">No H1 label — add if required for HRO onboarding flow</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1128</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Update sync metadata to separate logic for variable lib</td>
+    <td class="gtext">Decouple variable library so each HRO config can be managed independently<div class="warn">No H1 label — add if required for HRO onboarding flow</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge btask">Task</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1046</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Include a tableName param in sync metadata process</td>
+    <td class="gtext">Allow targeted metadata sync for individual tables — needed for efficient multi-HRO config management<div class="warn">No H1 label</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1090</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Finish pipeline when users have errors in copy activity</td>
+    <td class="gtext">Prevent silent failures — pipelines must surface errors and terminate cleanly so monitoring captures every incident<div class="warn">No H1 label — bug that directly impacts M4 monitoring</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bbug">Bug</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1117</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M4</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Optimize transformer silver/gold — change count() to debug argument</td>
+    <td class="gtext">Reduce unnecessary compute — directly improves pipeline performance metrics in M4<div class="warn">No H1 label</div></td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1111</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M2</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Spike — create connection with service account</td>
+    <td class="gtext">Enable automated HRO pipeline connections without manual credential management per tenant<div class="warn">No H1 label — needed for HRO automation (M2)</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bspike">Spike</span></td>
+  </tr>
+
+  <tr class="row-orange" data-color="orange" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1012</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">Propose → M5</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Code freeze + Prod deployment</td>
+    <td class="gtext">Deploy to production — gates final delivery of 6-month commitments<div class="warn">No H1 label — add before final sprint</div></td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- ORPHANED — NO MILESTONE, NO H1 (YELLOW) -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="yellow">
+    <td colspan="9" style="color:#633806;background:#FEF3E2;">Orphaned — No milestone assignment &amp; no H1 label · Olivia decision needed: defer to Phase 2 or close</td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-974</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Integrate Global Customer Data in UDC (Schema review)</td>
+    <td class="gtext">Bring non-US/global client data into UDC — key for generic client model but currently blocked and no H1</td>
+    <td><span class="badge bblocked">Blocked</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-976</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Define Branching Strategy and Set Up Environments for UDC Integration</td>
+    <td class="gtext">Environment and branching setup for global customer data integration — blocked parent epic</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-977</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Test SQL Database Data Extraction Pipeline</td>
+    <td class="gtext">Validate SQL DB extraction for global customer data — depends on unblocking VUDC-974</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-978</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Implement Data Transformation and Loading into UDC</td>
+    <td class="gtext">Transform and load global customer data into UDC — depends on unblocking VUDC-974</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-979</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Document Integration Process and Data Flow</td>
+    <td class="gtext">Document global customer data flow — depends on unblocking VUDC-974</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-980</span></td>
+    <td><span class="badge be5">E5 · New Sources</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Perform Data Integrity and Quality Validation Post-Integration</td>
+    <td class="gtext">Validate global data integrity after loading — depends on unblocking VUDC-974</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1055</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge blow">Low</span></td>
+    <td>Spike — Research SPO list to migrate Excel config tables</td>
+    <td class="gtext">Evaluate moving config from Excel to SharePoint Online lists — useful but not committed</td>
+    <td><span class="badge btodo">To Do</span></td>
+    <td><span class="badge bspike">Spike</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1010</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Create Data Validation with GX module</td>
+    <td class="gtext">GX-based data validation module — overlaps with VUDC-1031, clarify if duplicate or distinct scope</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1004</span></td>
+    <td><span class="badge be1">E1 · Foundation</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Adjust silver column mappings to adjust destinationDataType</td>
+    <td class="gtext">Fix data type mismatches in silver column mappings — tech debt cleanup</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-yellow" data-color="yellow" data-m="none" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1002</span></td>
+    <td><span class="badge be6">E6 · Governance</span></td>
+    <td><span class="badge bnone">No milestone</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Analyze MSFabric compute usage</td>
+    <td class="gtext">Compute analysis — overlaps with VUDC-1014, clarify if duplicate</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- OUT OF SCOPE / CLOSE / DEFER (GRAY) -->
+  <!-- ══════════════════════════════════════════ -->
+  <tr class="group-header" data-group="gray-close">
+    <td colspan="9" style="color:#5F5E5A;">Out of scope / close / defer to Phase 2 · Milestone slide explicitly excludes or these have no active relevance</td>
+  </tr>
+
+  <tr class="row-gray" data-color="gray" data-m="oos" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-572</span></td>
+    <td><span class="badge be2">E2 · Quality</span></td>
+    <td><span class="badge boos">Defer</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Complete functional / unit tests in type utils silver and gold</td>
+    <td class="gtext">Tech debt — label: Vensure-BacklogReview-MissingAcceptanceCriteria. No epic assignment, no H1. Defer or close.</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  <tr class="row-gray" data-color="gray" data-m="oos" data-h1="no" data-status="new">
+    <td><span class="noh1pill">—</span></td>
+    <td><span class="tid">VUDC-1012</span></td>
+    <td><span class="badge be3">E3 · Reliability</span></td>
+    <td><span class="badge boos">Defer</span></td>
+    <td><span class="badge bmed">Medium</span></td>
+    <td>Code freeze + Prod deployment</td>
+    <td class="gtext">No H1 label, no parent epic assigned — add H1 label when sprint planning for final deployment</td>
+    <td><span class="badge bnew">New</span></td>
+    <td><span class="badge bstory">Story</span></td>
+  </tr>
+
+  </tbody>
+</table>
+</div>
+</div>
+
+<script>
+function f(type, btn) {
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const rows = document.querySelectorAll('#tb tr');
+  rows.forEach(row => {
+    if (row.classList.contains('group-header')) { row.style.display = ''; return; }
+    const color   = row.getAttribute('data-color') || '';
+    const mile    = row.getAttribute('data-m') || '';
+    const h1      = row.getAttribute('data-h1') || '';
+    const olivia  = row.getAttribute('data-olivia') || '';
+    const status  = row.getAttribute('data-status') || '';
+    let show = false;
+    if (type === 'all')        show = true;
+    else if (type === 'h1')    show = h1 === 'yes';
+    else if (type === 'noh1')  show = h1 === 'no' || h1 === 'missing';
+    else if (type === 'olivia')show = olivia === 'yes';
+    else if (type === 'green') show = color === 'green';
+    else if (type === 'orange')show = color === 'orange';
+    else if (type === 'red')   show = color === 'red';
+    else if (type === 'yellow')show = color === 'yellow';
+    else if (type === 'gray')  show = color === 'gray';
+    else if (type === 'blocked')  show = status === 'blocked';
+    else if (type === 'inprogress') show = status === 'inprogress';
+    else if (['m1','m2','m3','m4','m5','zoom'].includes(type)) show = mile === type;
+    row.style.display = show ? '' : 'none';
+  });
+  document.querySelectorAll('.group-header').forEach(gh => {
+    let next = gh.nextElementSibling;
+    let anyVisible = false;
+    while (next && !next.classList.contains('group-header')) {
+      if (next.style.display !== 'none') anyVisible = true;
+      next = next.nextElementSibling;
+    }
+    gh.style.display = anyVisible ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
